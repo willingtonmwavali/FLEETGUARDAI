@@ -1,0 +1,1084 @@
+.dashboardPage {
+  --fg-bg: #030604;
+  --fg-panel: rgba(8, 15, 12, 0.72);
+  --fg-panel-strong: rgba(10, 18, 14, 0.9);
+  --fg-border: rgba(222, 232, 225, 0.14);
+  --fg-border-strong: rgba(154, 240, 68, 0.26);
+  --fg-silver: #eef4f0;
+  --fg-muted: #aab6b0;
+  --fg-dim: #738078;
+  --fg-green: #72c527;
+  --fg-green-bright: #9af044;
+  --fg-amber: #f59e0b;
+  --fg-red: #ef4444;
+  min-height: 100vh;
+  display: flex;
+  color: var(--fg-silver);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background:
+    linear-gradient(rgba(154, 240, 68, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(154, 240, 68, 0.028) 1px, transparent 1px),
+    linear-gradient(145deg, #020302 0%, var(--fg-bg) 44%, #0b120d 100%);
+  background-size: 48px 48px, 48px 48px, auto;
+}
+
+.dashboardContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.topBar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  border-bottom: 1px solid var(--fg-border);
+  background: rgba(3, 6, 4, 0.78);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.26);
+  backdrop-filter: blur(18px);
+}
+
+.topBarInner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 18px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.kicker {
+  margin: 0 0 5px;
+  color: var(--fg-green-bright);
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.12;
+  color: var(--fg-silver);
+  letter-spacing: 0;
+}
+
+.refreshPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 34px;
+  padding: 0 13px;
+  border: 1px solid var(--fg-border);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--fg-muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.pulseDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--fg-green-bright);
+  box-shadow: 0 0 16px rgba(154, 240, 68, 0.7);
+  animation: pulseDot 1.5s ease-in-out infinite;
+}
+
+.main {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.mockNotice {
+  margin-bottom: 20px;
+  padding: 14px 16px;
+  border: 1px solid rgba(245, 158, 11, 0.38);
+  border-radius: 16px;
+  color: #fde68a;
+  background: rgba(69, 26, 3, 0.42);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.22);
+  font-size: 13px;
+  backdrop-filter: blur(14px);
+}
+
+.noticeButton {
+  margin-left: 12px;
+  min-height: 30px;
+  padding: 0 11px;
+  border: 1px solid rgba(154, 240, 68, 0.34);
+  border-radius: 999px;
+  color: #071006;
+  background: linear-gradient(135deg, var(--fg-green-bright), var(--fg-green));
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 900;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.noticeButton:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px rgba(114, 197, 39, 0.18);
+}
+
+.noticeMeta {
+  display: inline-flex;
+  margin-left: 10px;
+  color: #d9f99d;
+  font-weight: 800;
+}
+
+.overview {
+  display: grid;
+  gap: 22px;
+  animation: fadeInUp 0.44s ease both;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 15px;
+}
+
+.sectionHeader h2,
+.sectionHeader h3 {
+  margin: 0;
+  color: var(--fg-silver);
+  font-size: 18px;
+  letter-spacing: 0;
+}
+
+.sectionHeader p {
+  margin: 5px 0 0;
+  color: var(--fg-muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.summaryGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(190px, 1fr));
+  gap: 16px;
+}
+
+.summaryCard,
+.chartCard,
+.vehicleCard,
+.feedItem,
+.riskItem {
+  border: 1px solid var(--fg-border);
+  border-radius: 18px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.095), rgba(255, 255, 255, 0.035)),
+    var(--fg-panel);
+  box-shadow: 0 24px 58px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.11);
+  backdrop-filter: blur(18px);
+}
+
+.summaryCard {
+  position: relative;
+  overflow: hidden;
+  padding: 18px;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.summaryCard::after {
+  content: "";
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--fg-green-bright), transparent);
+  opacity: 0.52;
+}
+
+.summaryCard:hover,
+.chartCard:hover,
+.vehicleCard:hover,
+.feedItem:hover,
+.riskItem:hover {
+  transform: translateY(-3px);
+  border-color: var(--fg-border-strong);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.34), 0 0 28px rgba(114, 197, 39, 0.09);
+}
+
+.metricHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.metricLabel {
+  color: var(--fg-muted);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.metricIcon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(154, 240, 68, 0.3);
+  border-radius: 12px;
+  color: var(--fg-green-bright);
+  background: rgba(114, 197, 39, 0.09);
+}
+
+.metricValue {
+  color: var(--fg-silver);
+  font-size: clamp(30px, 4vw, 42px);
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: 0;
+  animation: numberRise 0.52s ease both;
+}
+
+.metricDetail {
+  margin-top: 10px;
+  color: var(--fg-dim);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.chartsGrid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.82fr 1fr;
+  gap: 16px;
+}
+
+.chartCard {
+  padding: 18px;
+  min-width: 0;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.chartTitle {
+  margin: 0;
+  color: var(--fg-silver);
+  font-size: 15px;
+}
+
+.chartSubtitle {
+  margin: 5px 0 0;
+  color: var(--fg-dim);
+  font-size: 12px;
+}
+
+.lineChart {
+  width: 100%;
+  height: 190px;
+  margin-top: 14px;
+  overflow: visible;
+}
+
+.chartGridLine {
+  stroke: rgba(222, 232, 225, 0.08);
+}
+
+.chartLine {
+  fill: none;
+  stroke: var(--fg-green-bright);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 10px rgba(154, 240, 68, 0.34));
+  stroke-dasharray: 620;
+  stroke-dashoffset: 620;
+  animation: drawLine 1.15s ease forwards;
+}
+
+.chartArea {
+  fill: rgba(114, 197, 39, 0.1);
+}
+
+.chartPoint {
+  fill: #030604;
+  stroke: var(--fg-green-bright);
+  stroke-width: 3;
+}
+
+.chartLabels {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  color: var(--fg-dim);
+  font-size: 11px;
+  text-align: center;
+}
+
+.pieWrap {
+  display: grid;
+  place-items: center;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.pieChart {
+  width: 168px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  position: relative;
+  box-shadow: inset 0 0 0 1px rgba(222, 232, 225, 0.12), 0 0 34px rgba(114, 197, 39, 0.1);
+}
+
+.pieChart::after {
+  content: "";
+  position: absolute;
+  inset: 24%;
+  border-radius: inherit;
+  background: rgba(3, 6, 4, 0.9);
+  border: 1px solid rgba(222, 232, 225, 0.12);
+}
+
+.legend {
+  display: grid;
+  gap: 9px;
+  width: 100%;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--fg-muted);
+  font-size: 12px;
+}
+
+.legendLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legendDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+}
+
+.riskBars {
+  display: grid;
+  gap: 13px;
+  margin-top: 18px;
+}
+
+.riskBarRow {
+  display: grid;
+  grid-template-columns: 78px 1fr 34px;
+  align-items: center;
+  gap: 10px;
+  color: var(--fg-muted);
+  font-size: 12px;
+}
+
+.riskTrack {
+  height: 9px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.riskFill {
+  height: 100%;
+  min-width: 4px;
+  border-radius: inherit;
+  animation: growWidth 0.72s ease both;
+}
+
+.twoColumnGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(330px, 0.82fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.panel {
+  padding: 0;
+  min-width: 0;
+}
+
+.fleetCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.vehicleCard {
+  padding: 15px;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.vehicleTop {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.vehicleName {
+  color: var(--fg-silver);
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.plate {
+  display: inline-flex;
+  margin-top: 8px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  border: 1px solid rgba(222, 232, 225, 0.16);
+  color: var(--fg-silver);
+  background: rgba(255, 255, 255, 0.045);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.statusPill {
+  padding: 5px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.riskScore {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 15px 0;
+}
+
+.riskNumber {
+  font-size: 30px;
+  line-height: 1;
+  font-weight: 900;
+}
+
+.riskTrackWide {
+  flex: 1;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.riskTrackWide span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.quickActions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.quickButton,
+.quickButtonSecondary {
+  min-height: 34px;
+  padding: 0 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 900;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.quickButton {
+  border: 0;
+  color: #071006;
+  background: linear-gradient(135deg, var(--fg-green-bright), var(--fg-green));
+}
+
+.quickButtonSecondary {
+  border: 1px solid var(--fg-border);
+  color: var(--fg-silver);
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.quickButton:hover,
+.quickButtonSecondary:hover {
+  transform: translateY(-2px);
+}
+
+.quickButton:disabled {
+  cursor: wait;
+  opacity: 0.65;
+  transform: none;
+}
+
+.feedList,
+.riskList {
+  display: grid;
+  gap: 11px;
+}
+
+.feedItem,
+.riskItem {
+  padding: 13px;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.feedItem {
+  display: grid;
+  grid-template-columns: 12px 1fr;
+  gap: 11px;
+}
+
+.feedRail {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.feedRail::before {
+  content: "";
+  width: 2px;
+  height: 100%;
+  border-radius: 999px;
+  background: rgba(154, 240, 68, 0.2);
+}
+
+.feedRail::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--fg-green-bright);
+  box-shadow: 0 0 14px rgba(154, 240, 68, 0.68);
+}
+
+.feedTitle,
+.riskTitle {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--fg-silver);
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.timestamp {
+  color: var(--fg-dim);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.feedDetail,
+.riskDetail {
+  margin-top: 6px;
+  color: var(--fg-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.alertsFraudGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.compliancePanel {
+  border: 1px solid var(--fg-border);
+  border-radius: 18px;
+  padding: 18px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.095), rgba(255, 255, 255, 0.035)),
+    var(--fg-panel);
+  box-shadow: 0 24px 58px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.11);
+  backdrop-filter: blur(18px);
+}
+
+.complianceGrid,
+.futureOpsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.complianceStat,
+.compliancePreview,
+.futureOpsModule {
+  border: 1px solid var(--fg-border);
+  border-radius: 14px;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.complianceStat span,
+.compliancePreview span,
+.futureOpsModule span {
+  display: block;
+  color: var(--fg-dim);
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.complianceStat strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.compliancePreview strong,
+.futureOpsModule strong {
+  display: block;
+  margin-top: 8px;
+  color: var(--fg-silver);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.riskItem {
+  border-left: 4px solid var(--fg-amber);
+}
+
+.emptyState {
+  padding: 24px;
+  border: 1px dashed rgba(222, 232, 225, 0.16);
+  border-radius: 16px;
+  color: var(--fg-muted);
+  background: rgba(255, 255, 255, 0.035);
+  text-align: center;
+  font-size: 13px;
+}
+
+.alertCenter {
+  display: grid;
+  gap: 18px;
+  animation: fadeInUp 0.44s ease both;
+}
+
+.alertFilters {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.alertFilterButton {
+  min-height: 38px;
+  padding: 0 13px;
+  border: 1px solid var(--fg-border);
+  border-radius: 999px;
+  color: var(--fg-muted);
+  background: rgba(255, 255, 255, 0.045);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 900;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.alertFilterButton:hover,
+.alertFilterButtonActive {
+  transform: translateY(-2px);
+  border-color: rgba(154, 240, 68, 0.36);
+  color: var(--fg-silver);
+  background: rgba(114, 197, 39, 0.12);
+}
+
+.alertLoading {
+  padding: 12px 14px;
+  border: 1px solid rgba(154, 240, 68, 0.26);
+  border-radius: 14px;
+  color: #d9f99d;
+  background: rgba(36, 79, 20, 0.26);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.alertCenterGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(330px, 0.42fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.alertTableShell,
+.alertDetailsPanel {
+  border: 1px solid var(--fg-border);
+  border-radius: 18px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.095), rgba(255, 255, 255, 0.035)),
+    var(--fg-panel);
+  box-shadow: 0 24px 58px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.11);
+  backdrop-filter: blur(18px);
+}
+
+.alertTableWrap {
+  overflow-x: auto;
+}
+
+.alertTable {
+  width: 100%;
+  min-width: 920px;
+  border-collapse: collapse;
+}
+
+.alertTable th,
+.alertTable td {
+  padding: 13px 14px;
+  border-bottom: 1px solid rgba(222, 232, 225, 0.1);
+  text-align: left;
+  vertical-align: top;
+}
+
+.alertTable th {
+  color: var(--fg-dim);
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.alertTable td {
+  color: var(--fg-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.alertTable tr {
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.alertTable tbody tr:hover,
+.alertRowActive {
+  background: rgba(114, 197, 39, 0.08);
+}
+
+.alertTable td strong,
+.alertTable td span {
+  display: block;
+}
+
+.alertTable td strong {
+  color: var(--fg-silver);
+  font-size: 13px;
+}
+
+.alertType {
+  color: var(--fg-silver);
+  font-weight: 900;
+  text-transform: capitalize;
+}
+
+.severityBadge,
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  width: fit-content;
+  padding: 0 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.statusBadge {
+  color: var(--fg-green-bright);
+  background: rgba(114, 197, 39, 0.12);
+}
+
+.alertDetailsPanel {
+  position: sticky;
+  top: 92px;
+  padding: 18px;
+}
+
+.alertDetailsHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.alertDetailsPanel h3 {
+  margin: 0;
+  color: var(--fg-silver);
+  font-size: 20px;
+}
+
+.alertDetailsReason {
+  margin: 10px 0 16px;
+  color: var(--fg-muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.alertInsightGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.alertInsightGrid div,
+.alertExplain {
+  padding: 12px;
+  border: 1px solid rgba(222, 232, 225, 0.11);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.alertInsightGrid span,
+.alertInsightGrid strong {
+  display: block;
+}
+
+.alertInsightGrid span {
+  color: var(--fg-dim);
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.alertInsightGrid strong {
+  margin-top: 5px;
+  color: var(--fg-silver);
+  font-size: 13px;
+  text-transform: capitalize;
+}
+
+.alertExplain {
+  margin-top: 10px;
+}
+
+.alertExplain h4 {
+  margin: 0 0 6px;
+  color: var(--fg-silver);
+  font-size: 13px;
+}
+
+.alertExplain p {
+  margin: 0;
+  color: var(--fg-muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.alertDetailsLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 42px;
+  margin-top: 14px;
+  border-radius: 13px;
+  color: #071006;
+  background: linear-gradient(135deg, var(--fg-green-bright), var(--fg-green));
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 900;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.alertDetailsLink:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px rgba(114, 197, 39, 0.22);
+}
+
+.loadingPage {
+  --fg-border: rgba(222, 232, 225, 0.14);
+  --fg-silver: #eef4f0;
+  --fg-muted: #aab6b0;
+  --fg-green-bright: #9af044;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  color: var(--fg-silver);
+  background:
+    linear-gradient(rgba(154, 240, 68, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(154, 240, 68, 0.028) 1px, transparent 1px),
+    linear-gradient(145deg, #020302 0%, #030604 48%, #0b120d 100%);
+  background-size: 48px 48px, 48px 48px, auto;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.loadingCard {
+  width: min(360px, calc(100vw - 32px));
+  padding: 28px;
+  border: 1px solid var(--fg-border);
+  border-radius: 22px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.095), rgba(255, 255, 255, 0.035)),
+    rgba(8, 15, 12, 0.72);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.42);
+  text-align: center;
+  backdrop-filter: blur(18px);
+}
+
+.loaderRing {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  border: 3px solid rgba(222, 232, 225, 0.12);
+  border-top-color: var(--fg-green-bright);
+  box-shadow: 0 0 26px rgba(154, 240, 68, 0.28);
+  animation: spin 0.9s linear infinite;
+}
+
+.loadingTitle {
+  margin: 0;
+  color: var(--fg-silver);
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.loadingText {
+  margin: 8px 0 0;
+  color: var(--fg-muted);
+  font-size: 13px;
+}
+
+.skeletonStack {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.skeletonLine,
+.skeletonLineShort {
+  display: block;
+  height: 11px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.05), rgba(154, 240, 68, 0.18), rgba(255, 255, 255, 0.05));
+  background-size: 220% 100%;
+  animation: skeletonSweep 1.35s ease-in-out infinite;
+}
+
+.skeletonLineShort {
+  width: 68%;
+  margin: 0 auto;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes numberRise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drawLine {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes growWidth {
+  from {
+    width: 0;
+  }
+}
+
+@keyframes pulseDot {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.86);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes skeletonSweep {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -120% 0;
+  }
+}
+
+@media (max-width: 1180px) {
+  .summaryGrid,
+  .chartsGrid,
+  .twoColumnGrid,
+  .alertsFraudGrid,
+  .alertCenterGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .dashboardPage {
+    display: block;
+  }
+
+  .main,
+  .topBarInner {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .summaryGrid,
+  .chartsGrid,
+  .twoColumnGrid,
+  .alertsFraudGrid,
+  .alertCenterGrid,
+  .complianceGrid,
+  .futureOpsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .noticeButton,
+  .noticeMeta {
+    width: 100%;
+    justify-content: center;
+    margin: 10px 0 0;
+  }
+
+  .alertDetailsPanel {
+    position: static;
+  }
+
+  .sectionHeader {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

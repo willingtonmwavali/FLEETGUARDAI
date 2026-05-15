@@ -1,0 +1,497 @@
+.onboardingPage {
+  --fg-bg: #030604;
+  --fg-bg-soft: #07100c;
+  --fg-card: rgba(8, 15, 12, 0.72);
+  --fg-card-border: rgba(222, 232, 225, 0.15);
+  --fg-silver: #eef4f0;
+  --fg-silver-muted: #aab6b0;
+  --fg-green: #72c527;
+  --fg-green-bright: #9af044;
+  --fg-green-deep: #244f14;
+  --fg-shadow: rgba(0, 0, 0, 0.42);
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: auto;
+  display: grid;
+  place-items: center;
+  padding: 32px;
+  box-sizing: border-box;
+  color: var(--fg-silver);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at 30% 18%, rgba(114, 197, 39, 0.17), transparent 30%),
+    radial-gradient(circle at 82% 78%, rgba(154, 240, 68, 0.08), transparent 28%),
+    linear-gradient(145deg, #020302 0%, var(--fg-bg) 45%, #101611 100%);
+}
+
+.gridLayer {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(154, 240, 68, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(154, 240, 68, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(circle at center, black 0%, transparent 74%);
+  animation: gridDrift 18s linear infinite;
+  opacity: 0.7;
+}
+
+.scanLine {
+  position: absolute;
+  inset: 0;
+  height: 30%;
+  background: linear-gradient(180deg, transparent 0%, rgba(154, 240, 68, 0.075) 50%, transparent 100%);
+  transform: translateY(-120%);
+  animation: scan 7s ease-in-out infinite;
+  opacity: 0.4;
+}
+
+.shell {
+  position: relative;
+  z-index: 1;
+  width: min(1120px, 100%);
+  display: grid;
+  grid-template-columns: minmax(280px, 0.9fr) minmax(340px, 520px);
+  gap: 44px;
+  align-items: center;
+  animation: riseIn 0.52s ease both;
+}
+
+.brandPanel {
+  min-width: 0;
+}
+
+.logoRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.logoAura {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+}
+
+.logoAura::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(154, 240, 68, 0.38), rgba(114, 197, 39, 0.11) 52%, transparent 72%);
+  filter: blur(10px);
+}
+
+.logoMark {
+  position: relative;
+  z-index: 1;
+  width: 62px;
+  height: 62px;
+  border-radius: 14px;
+  object-fit: cover;
+  animation: premiumRotate 12s ease-in-out infinite;
+  filter: drop-shadow(0 16px 30px rgba(0, 0, 0, 0.52)) drop-shadow(0 0 18px rgba(114, 197, 39, 0.22));
+}
+
+.brandName {
+  margin: 0;
+  color: var(--fg-silver);
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.brandMeta {
+  margin: 4px 0 0;
+  color: var(--fg-green-bright);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.eyebrow,
+.cardKicker {
+  margin: 0 0 10px;
+  color: var(--fg-green-bright);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.brandPanel h1 {
+  margin: 0;
+  color: var(--fg-silver);
+  font-size: clamp(36px, 5.4vw, 64px);
+  line-height: 0.98;
+  letter-spacing: 0;
+  text-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
+}
+
+.brandText {
+  max-width: 560px;
+  margin: 18px 0 0;
+  color: var(--fg-silver-muted);
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.card {
+  border: 1px solid var(--fg-card-border);
+  border-radius: 24px;
+  padding: 28px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.105), rgba(255, 255, 255, 0.035)),
+    var(--fg-card);
+  box-shadow: 0 28px 80px var(--fg-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(20px);
+}
+
+.progressHeader {
+  margin-bottom: 22px;
+}
+
+.stepMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.stepPill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 10px;
+  border: 1px solid rgba(154, 240, 68, 0.32);
+  border-radius: 999px;
+  color: var(--fg-green-bright);
+  background: rgba(114, 197, 39, 0.09);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.stepLabel {
+  color: var(--fg-silver-muted);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.progressTrack {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.progressFillHalf,
+.progressFillFull {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--fg-green-bright), var(--fg-green));
+  box-shadow: 0 0 24px rgba(114, 197, 39, 0.38);
+}
+
+.progressFillHalf {
+  width: 50%;
+}
+
+.progressFillFull {
+  width: 100%;
+}
+
+.cardHeader {
+  margin-bottom: 20px;
+}
+
+.cardHeader h2 {
+  margin: 0;
+  color: var(--fg-silver);
+  font-size: 25px;
+  letter-spacing: 0;
+}
+
+.cardHeader p {
+  margin: 9px 0 0;
+  color: var(--fg-silver-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.formGrid {
+  display: grid;
+  gap: 15px;
+}
+
+.formGridTwo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.field {
+  display: block;
+  min-width: 0;
+}
+
+.field span {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--fg-silver-muted);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  border: 1px solid rgba(222, 232, 225, 0.14);
+  border-radius: 14px;
+  background: rgba(2, 6, 4, 0.72);
+  color: var(--fg-silver);
+  outline: none;
+  font: inherit;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.field textarea {
+  min-height: 88px;
+  resize: vertical;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: rgba(154, 240, 68, 0.72);
+  background: rgba(2, 6, 4, 0.9);
+  box-shadow: 0 0 0 4px rgba(114, 197, 39, 0.13);
+}
+
+.fieldHint {
+  display: block;
+  margin-top: 7px;
+  color: #7f8f86;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.errorBox,
+.successBox {
+  border-radius: 14px;
+  padding: 12px 13px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.errorBox {
+  border: 1px solid rgba(251, 113, 133, 0.36);
+  color: #fecdd3;
+  background: rgba(127, 29, 29, 0.44);
+}
+
+.successBox {
+  border: 1px solid rgba(154, 240, 68, 0.32);
+  color: #d9f99d;
+  background: rgba(36, 79, 20, 0.34);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.primaryButton,
+.ghostButton {
+  min-height: 48px;
+  border-radius: 14px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 900;
+  letter-spacing: 0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.primaryButton {
+  flex: 1;
+  border: 0;
+  color: #071006;
+  background: linear-gradient(135deg, var(--fg-green-bright), var(--fg-green));
+  box-shadow: 0 16px 38px rgba(114, 197, 39, 0.25);
+}
+
+.ghostButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  border: 1px solid rgba(222, 232, 225, 0.14);
+  color: var(--fg-silver);
+  background: rgba(255, 255, 255, 0.045);
+  text-decoration: none;
+}
+
+.primaryButton:hover,
+.ghostButton:hover {
+  transform: translateY(-2px);
+}
+
+.primaryButton:hover {
+  box-shadow: 0 20px 48px rgba(114, 197, 39, 0.34);
+}
+
+.ghostButton:hover {
+  border-color: rgba(154, 240, 68, 0.42);
+  background: rgba(154, 240, 68, 0.08);
+}
+
+.primaryButton:disabled,
+.ghostButton[aria-disabled="true"] {
+  cursor: wait;
+  transform: none;
+  opacity: 0.72;
+}
+
+.loadingText {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.loadingText::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #071006;
+  animation: loadingPulse 0.9s ease-in-out infinite;
+}
+
+.summaryPanel {
+  padding: 14px 0 0;
+  border-top: 1px solid rgba(222, 232, 225, 0.12);
+  color: var(--fg-silver-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.summaryPanel strong {
+  color: var(--fg-silver);
+}
+
+@keyframes premiumRotate {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  34% {
+    transform: rotate(3.2deg) scale(1.012);
+  }
+  68% {
+    transform: rotate(-3deg) scale(1.006);
+  }
+}
+
+@keyframes gridDrift {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 56px 56px;
+  }
+}
+
+@keyframes scan {
+  0%,
+  45% {
+    transform: translateY(-130%);
+  }
+  100% {
+    transform: translateY(330%);
+  }
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes loadingPulse {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(0.82);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@media (max-width: 900px) {
+  .onboardingPage {
+    padding: 22px;
+    overflow: auto;
+  }
+
+  .shell {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .brandPanel {
+    text-align: center;
+  }
+
+  .brandText {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .logoRow {
+    justify-content: center;
+    margin-bottom: 18px;
+  }
+}
+
+@media (max-width: 560px) {
+  .onboardingPage {
+    padding: 16px;
+  }
+
+  .card {
+    padding: 22px;
+    border-radius: 20px;
+  }
+
+  .formGridTwo {
+    grid-template-columns: 1fr;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ghostButton {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}

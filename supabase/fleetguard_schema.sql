@@ -1,0 +1,4 @@
+-- Legacy entrypoint kept for earlier FleetGuardAI setup notes.
+-- Use supabase/schema.sql as the current canonical Supabase schema.
+-- It includes users, agencies, vehicles, alerts, predictions, fraud_logs, whatsapp_messages,
+-- vehicle_compliance, agency_id tenancy columns, and RLS policies.
