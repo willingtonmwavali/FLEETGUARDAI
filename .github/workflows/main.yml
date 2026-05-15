@@ -1,0 +1,18 @@
+name: Supabase Heartbeat
+
+on:
+  schedule:
+    - cron: "0 6 */2 * *" # every 2 days at 6:00 UTC
+  workflow_dispatch:
+
+jobs:
+  keep-awake:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Ping Supabase REST API
+        run: |
+          curl -f -s \
+            -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" \
+            -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}" \
+            "${{ secrets.SUPABASE_URL }}/rest/v1/vehicles?select=id&limit=1"
